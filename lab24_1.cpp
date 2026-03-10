@@ -63,4 +63,44 @@ void List::append(int d){
 	size++;
 }
 
-//Write List::remove() here
+void List::remove(int idx){
+
+    if(root == NULL){
+        cout << "List is empty.\n";
+        return;
+    }
+
+    Node *target;
+
+   
+    if(idx == 0){
+        target = root;
+        root = root->next;
+        delete target;
+        size--;
+        return;
+    }
+
+   
+    Node *current = root;
+    for(int i = 0; i < idx-1; i++){
+        if(current->next == NULL){
+            cout << "Index out of range.\n";
+            return;
+        }
+        current = current->next;
+    }
+
+
+    target = current->next;
+    if(target == NULL){
+        cout << "Index out of range.\n";
+        return;
+    }
+
+    current->next = target->next;
+    delete target;              
+    size--;
+}
+
+
